@@ -178,3 +178,298 @@ public void printMessage(String message) {
 public MyClass(int value) {
     this.value = value;
 }
+
+# Object-Oriented Programming (OOP) in Java
+## Introduction to OOP
+
+Object-oriented programming (OOP) is a programming paradigm that is based on the concept of objects, which can contain data and methods. OOP is based on four key principles: encapsulation, inheritance, polymorphism, and abstraction.
+
+## Classes and objects
+
+In Java, a class is a blueprint or template for creating objects. Objects are instances of classes that contain data and methods. To create a new object in Java, you need to use the "new" keyword and specify the name of the class.
+
+Example:
+
+public class Person {
+    private String name;
+    private int age;
+
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public void sayHello() {
+        System.out.println("Hello, my name is " + name);
+    }
+}
+
+Person john = new Person("John Doe", 25);
+john.sayHello();
+
+## Inheritance
+
+Inheritance is a mechanism in Java that allows you to create a new class from an existing class, inheriting its fields and methods. The new class is called the subclass, and the existing class is called the superclass.
+
+Example:
+
+public class Student extends Person {
+    private int studentId;
+
+    public Student(String name, int age, int studentId) {
+        super(name, age);
+        this.studentId = studentId;
+    }
+
+    public void sayStudentId() {
+        System.out.println("My student ID is " + studentId);
+    }
+}
+
+Student mary = new Student("Mary Smith", 20, 12345);
+mary.sayHello();
+mary.sayStudentId();
+
+## Polymorphism
+
+Polymorphism is a feature in Java that allows objects of different classes to be treated as if they are objects of the same class. Polymorphism can be achieved in Java through method overloading and method overriding.
+
+Example:
+
+public class Animal {
+    public void makeSound() {
+        System.out.println("The animal makes a sound");
+    }
+}
+
+public class Dog extends Animal {
+    public void makeSound() {
+        System.out.println("The dog barks");
+    }
+}
+
+public class Cat extends Animal {
+    public void makeSound() {
+        System.out.println("The cat meows");
+    }
+}
+
+Animal animal1 = new Dog();
+Animal animal2 = new Cat();
+animal1.makeSound();
+animal2.makeSound();
+
+## Abstraction
+
+Abstraction is a feature in Java that allows you to focus on the essential features of an object, while ignoring the non-essential details. Abstraction can be achieved in Java through abstract classes and interfaces.
+
+Example:
+
+public abstract class Shape {
+    public abstract double getArea();
+}
+
+public class Rectangle extends Shape {
+    private double length;
+    private double width;
+
+    public Rectangle(double length, double width) {
+        this.length = length;
+        this.width = width;
+    }
+
+    public double getArea() {
+        return length * width;
+    }
+}
+
+Shape shape = new Rectangle(5, 10);
+double area = shape.getArea();
+System.out.println("Area: " + area);
+
+## Encapsulation
+
+Encapsulation is a feature in Java that allows you to hide the implementation details of an object from the outside world, and to only expose a public interface for interacting with the object. Encapsulation can be achieved in Java through access modifiers (such as private, protected, and public).
+
+Example:
+
+public class BankAccount {
+    private String accountNumber;
+    private double balance;
+
+    public BankAccount(String accountNumber) {
+        this.accountNumber = accountNumber;
+    }
+
+    public void deposit(double amount) {
+        balance += amount;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+}
+
+BankAccount account = new BankAccount("12345");
+account.deposit(100.0);
+double balance = account.getBalance();
+System.out.println("Balance: " + balance);
+
+# Exception Handling
+## Types of Exceptions
+
+In Java, there are two types of exceptions: checked exceptions and unchecked exceptions. Checked exceptions are checked at compile time and must be either handled using a try-catch block or declared in the method signature using the throws keyword. Unchecked exceptions, on the other hand, are not checked at compile time and do not need to be handled explicitly.
+
+Example of a checked exception:
+
+public void readFile() throws IOException {
+    FileReader reader = new FileReader("example.txt");
+    // code to read file
+}
+
+Example of an unchecked exception:
+
+public int divide(int numerator, int denominator) {
+    return numerator / denominator;
+}
+
+If the `denominator` is zero, a `java.lang.ArithmeticException` will be thrown.
+
+## Try-Catch-Finally Block
+
+The try-catch-finally block is used in Java to handle exceptions. The code that may throw an exception is placed in the try block, and the code that handles the exception is placed in the catch block. The finally block is used to execute code that should be executed regardless of whether an exception is thrown or not.
+
+Example:
+
+try {
+    int result = 1 / 0;
+} catch (ArithmeticException e) {
+    System.out.println("An exception occurred: " + e.getMessage());
+} finally {
+    System.out.println("This will always be executed.");
+}
+
+## Exception Hierarchy
+
+In Java, exceptions are organized into a hierarchy. The `Throwable` class is the superclass of all exceptions in Java. The two main subclasses of `Throwable` are `Exception` and `Error`. `Exception` is further subclassed into checked and unchecked exceptions.
+
+## Custom Exceptions
+
+In Java, you can create your own exceptions by extending the `Exception` class or one of its subclasses. This allows you to define your own exception types and handle them in a custom way.
+
+Example:
+
+public class InvalidInputException extends Exception {
+    public InvalidInputException(String message) {
+        super(message);
+    }
+}
+
+public void processInput(int input) throws InvalidInputException {
+    if (input < 0 || input > 10) {
+        throw new InvalidInputException("Input must be between 0 and 10.");
+    }
+    // process input
+}
+
+# Input/Output (I/O) in Java
+## File Handling in Java
+
+In Java, file handling is done through the `java.io` package. This package provides classes for reading and writing to files, creating directories, and more.
+
+Example of creating a file in Java:
+
+File file = new File("example.txt");
+if (file.createNewFile()) {
+    System.out.println("File created successfully.");
+} else {
+    System.out.println("File already exists.");
+}
+
+## Reading and Writing Files
+
+In Java, you can use the `FileReader` and `FileWriter` classes to read and write files, respectively. These classes allow you to read and write data character by character.
+
+Example of reading a file in Java:
+
+try (FileReader reader = new FileReader("example.txt")) {
+    int character;
+    while ((character = reader.read()) != -1) {
+        System.out.print((char) character);
+    }
+} catch (IOException e) {
+    System.out.println("An exception occurred: " + e.getMessage());
+}
+
+Example of writing to a file in Java:
+
+try (FileWriter writer = new FileWriter("example.txt")) {
+    writer.write("Hello, world!");
+} catch (IOException e) {
+    System.out.println("An exception occurred: " + e.getMessage());
+}
+
+## Streams
+
+In Java, a stream is a sequence of data that can be read from or written to. The `java.io` package provides classes for reading and writing streams, such as the `InputStream` and `OutputStream` classes.
+
+Example of reading from an InputStream in Java:
+
+try (InputStream input = new FileInputStream("example.txt")) {
+    int character;
+    while ((character = input.read()) != -1) {
+        System.out.print((char) character);
+    }
+} catch (IOException e) {
+    System.out.println("An exception occurred: " + e.getMessage());
+}
+
+Example of writing to an OutputStream in Java:
+
+try (OutputStream output = new FileOutputStream("example.txt")) {
+    output.write("Hello, world!".getBytes());
+} catch (IOException e) {
+    System.out.println("An exception occurred: " + e.getMessage());
+}
+
+## Serialization
+
+Serialization is the process of converting an object into a stream of bytes, which can be stored in a file or transmitted over a network. In Java, you can serialize and deserialize objects using the `ObjectInputStream` and `ObjectOutputStream` classes.
+
+Example of serializing an object in Java:
+
+public class Person implements Serializable {
+    private String name;
+    private int age;
+
+    public Person(String name, int age) {
+        this.name = name;
+        this.age = age;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getAge() {
+        return age;
+    }
+}
+
+try (ObjectOutputStream output = new ObjectOutputStream(new FileOutputStream("person.ser"))) {
+    Person person = new Person("John", 30);
+    output.writeObject(person);
+} catch (IOException e) {
+    System.out.println("An exception occurred: " + e.getMessage());
+}
+
+Example of deserializing an object in Java:
+
+try (ObjectInputStream input = new ObjectInputStream(new FileInputStream("person.ser"))) {
+    Person person = (Person) input.readObject();
+    System.out.println("Name: " + person.getName());
+    System.out.println("Age: " + person.getAge());
+} catch (IOException | ClassNotFoundException e) {
+    System.out.println("An exception occurred: " + e.getMessage());
+}
+# Collections Framework
